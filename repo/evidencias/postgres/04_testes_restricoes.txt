@@ -1,21 +1,21 @@
 --- T1: CPF com letras (CHECK) ---
 psql:sql/postgres/04_testes_restricoes.sql:11: ERRO:  a nova linha da relação "aluno" viola a restrição de verificação "aluno_cpf_check"
-DETAIL:  Registro que falhou contém (50001, X, 1234567890A, x1@m.com, 2000-01-01, null, 2026-11-23 02:35:19.189003).
+DETAIL:  Registro que falhou contém (50001, X, 1234567890A, x1@m.com, 2000-01-01, null, 2026-11-30 14:45:15.829084).
 --- T2: CPF duplicado (UNIQUE) ---
 psql:sql/postgres/04_testes_restricoes.sql:13: ERRO:  duplicar valor da chave viola a restrição de unicidade "aluno_cpf_key"
 DETAIL:  Chave (cpf)=(00000000001) já existe.
 --- T3: e-mail inválido (CHECK) ---
 psql:sql/postgres/04_testes_restricoes.sql:15: ERRO:  a nova linha da relação "aluno" viola a restrição de verificação "aluno_email_check"
-DETAIL:  Registro que falhou contém (50003, X, 99999999991, semarroba, 2000-01-01, null, 2026-11-23 02:35:19.199876).
+DETAIL:  Registro que falhou contém (50003, X, 99999999991, semarroba, 2000-01-01, null, 2026-11-30 14:45:15.843336).
 --- T4: nascimento no futuro (CHECK) ---
 psql:sql/postgres/04_testes_restricoes.sql:17: ERRO:  a nova linha da relação "aluno" viola a restrição de verificação "aluno_data_nascimento_check"
-DETAIL:  Registro que falhou contém (50004, X, 99999999992, x3@m.com, 2999-01-01, null, 2026-11-23 02:35:19.20014).
+DETAIL:  Registro que falhou contém (50004, X, 99999999992, x3@m.com, 2999-01-01, null, 2026-11-30 14:45:15.843966).
 --- T5: nome nulo (NOT NULL) ---
 psql:sql/postgres/04_testes_restricoes.sql:19: ERRO:  o valor nulo na coluna "nome" da relação "aluno" viola a restrição de não-nulo
-DETAIL:  Registro que falhou contém (50005, null, 99999999993, x4@m.com, 2000-01-01, null, 2026-11-23 02:35:19.200356).
+DETAIL:  Registro que falhou contém (50005, null, 99999999993, x4@m.com, 2000-01-01, null, 2026-11-30 14:45:15.844534).
 --- T6: nota 11 (CHECK) ---
 psql:sql/postgres/04_testes_restricoes.sql:21: ERRO:  a nova linha da relação "avaliacao" viola a restrição de verificação "avaliacao_nota_check"
-DETAIL:  Registro que falhou contém (906455, 1, ORAL, 11.00, 2026-11-23).
+DETAIL:  Registro que falhou contém (906455, 1, ORAL, 11.00, 2026-11-30).
 --- T7: avaliação duplicada na matrícula (UNIQUE) ---
 psql:sql/postgres/04_testes_restricoes.sql:23: ERRO:  duplicar valor da chave viola a restrição de unicidade "avaliacao_id_matricula_tipo_key"
 DETAIL:  Chave (id_matricula, tipo)=(1, PROVA1) já existe.

@@ -5,6 +5,18 @@
 # Esperado com o gatilho correto (FOR UPDATE): exatamente 1 matricula. Uso: ./sql/postgres/08_concorrencia.sh
 # Saida: evidencias/postgres/08_concorrencia.txt
 # ============================================================
+# Reutiliza uma unica senha antes de iniciar as sessoes concorrentes.
+if [ -z "${PGPASSWORD:-}" ] && ! psql -w -d escola_idiomas -v ON_ERROR_STOP=1 -q -c "SELECT 1" >/dev/null 2>&1; then
+  if [ ! -t 0 ]; then
+    echo "Configure PGPASSWORD ou PGPASSFILE antes de executar sem terminal interativo." >&2
+    exit 1
+  fi
+  read -r -s -p "Senha do PostgreSQL (${PGUSER:-${USER:-postgres}}): " PGPASSWORD
+  printf '\n'
+  export PGPASSWORD
+  trap 'unset PGPASSWORD' EXIT
+fi
+
 PSQL="psql -d escola_idiomas -v ON_ERROR_STOP=1 -q"
 $PSQL -c "INSERT INTO turma(id_idioma,id_professor,nivel,semestre,dia_semana,hora_inicio,hora_fim,vagas) VALUES (3,2,'A1','2031.1',7,'08:00','10:00',1)"
 T=$($PSQL -At -c "SELECT max(id_turma) FROM turma")

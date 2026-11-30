@@ -8,7 +8,7 @@ Banco relacional para turmas por idioma, matrículas e notas, implementado em **
 | `sql/mysql/` | Os mesmos 10 scripts, com a mesma numeração, portados para MySQL (ver `sql/README.md`) |
 | `bench.py` | Benchmark comparativo (1 aquecimento + 7 execuções, mediana) — gera `evidencias/comparacao/` |
 | `evidencias/` | Saída bruta de cada execução: `postgres/`, `mysql/` e `comparacao/` (mesma numeração dos scripts) |
-| `docs/` | Diagrama ER, gráficos, `WORKBENCH.md`, `criar_issues.sh` |
+| `docs/` | Diagrama ER (`er.puml`, `er.png`), gráficos, `WORKBENCH.md` |
 
 ## Reproduzir
 ```bash

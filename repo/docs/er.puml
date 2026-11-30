@@ -1,0 +1,69 @@
+@startuml
+skinparam dpi 200
+skinparam shadowing false
+skinparam linetype ortho
+left to right direction
+skinparam classAttributeIconSize 0
+hide circle
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #2E5E8C
+  HeaderBackgroundColor #2E5E8C
+  FontColor #000000
+}
+
+Idioma "1" -- "N" Professor_Idioma
+Idioma "1" -- "N" Turma
+Turma "N" -- "1" Professor
+Professor "1" -- "N" Professor_Idioma
+Aluno "1" -- "N" Matricula
+Matricula "1" -- "N" Avaliacao
+Turma "1" -- "N" Matricula
+class Aluno {
+  id_aluno PK
+  nome
+  cpf UK
+  email UK
+  data_nascimento
+  telefone
+}
+class Matricula{
+  id_matricula PK
+  id_aluno FK
+  id_turma FK
+  data_matricula
+  situacao
+  {field}UK (id_aluno, id_turma)
+}
+class Turma{
+  id_turma PK
+  id_idioma FK
+  id_professor FK
+  nivel, semestre
+  dia_semana
+  hora_inicio, hora_fim
+  vagas
+}
+class Idioma{
+  id_idioma PK
+  nome UK
+}
+class Professor{
+  id_professor PK
+  nome
+  email UK
+  salario_hora
+}
+class Professor_Idioma{
+  id_professor PK, FK
+  id_idioma PK, FK
+}
+class Avaliacao{
+  id_avaliacao PK
+  id_matricula FK
+  tipo
+  {field}nota (0 a 10)
+  data_aplicacao
+  {field}UK (id_matricula, tipo)
+}
+@enduml

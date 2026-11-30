@@ -1,6 +1,14 @@
+Senha do PostgreSQL (postgres): 
 turma de teste=4566 (1 vaga)
 sessao A:  pg_sleep 
 sessao A: ----------
 sessao A:  
 sessao A: (1 row)
 sessao A: 
+sessao B: ERRO:  Turma 4566 sem vagas
+sessao B: CONTEXT:  função PL/pgSQL fn_checa_vagas() linha 8 em RAISE
+ matriculas_ativas | vagas 
+-------------------+-------
+                 1 |     1
+(1 row)
+
